@@ -1,0 +1,101 @@
+// Rooms page removed — handled via KosList inline management or removed per request.
+// File intentionally left blank.
+  final KosModel kos;
+  const RoomsPage({super.key, required this.kos});
+
+  @override
+  State<RoomsPage> createState() => _RoomsPageState();
+
+class _RoomsPageState extends State<RoomsPage> {
+  void addRoomDialog() {
+    final nameC = TextEditingController();
+    final priceC = TextEditingController();
+    showDialog(
+        context: context,
+        builder: (_) => AlertDialog(
+              title: const Text('Tambah Kamar'),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TextField(controller: nameC, decoration: const InputDecoration(labelText: 'Nama Kamar')),
+                  TextField(controller: priceC, NumberFormat.currencyTextInputType.number, decoration: const InputDecoration(labelText: 'Harga')),
+                ],
+              ),
+              actions: [
+                TextButton(onPressed: () => Navigator.pop(context), child: const Text('Batal')),
+                TextButton(
+                    onPressed: () {
+                      final n = nameC.text.trim();
+                      final p = double.tryParse(priceC.text) ?? 0.0;
+                      if (n.isNotEmpty && p > 0) {
+                        setState(() {
+                          final id = 'room${DateTime.now().millisecondsSinceEpoch}';
+                          widget.kos.rooms.add(RoomModel(id: id, name: n, price: p));
+                        });
+                        nameC.dispose();
+                        priceC.dispose();
+                        Navigator.pop(context);
+                      }
+                    },
+                    child: const Text('Tambah')),
+              ],
+            ));
+  }
+
+  void toggleOccupied(RoomModel r) {
+    if (!r.occupied) {
+      // try assign tenant if exists none - for simplicity we won't auto-assign
+      setState(() {
+        r.occupied = true;
+      });
+    } else {
+      setState(() {
+        r.occupied = false;
+        r.tenantId = null;
+      });
+    }
+  }
+
+  void deleteRoom(RoomModel r) {
+    setState(() {
+      widget.kos.rooms.removeWhere((x) => x.id == r.id);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rooms = widget.kos.rooms;
+    return Scaffold(
+      appBar: AppBar(title: Text('Kamar - ${widget.kos.name}')),
+      body: Padding(
+        padding: const EdgeInsets.all(12),
+        child: rooms.isEmpty
+            ? const Center(child: Text('Belum ada kamar.'))
+            : ListView.builder(
+                itemCount: rooms.length,
+                itemBuilder: (context, i) {
+                  final r = rooms[i];
+                  return Card(
+                    child: ListTile(
+                      leading: const Icon(Icons.meeting_room),
+                      title: Text(r.name),
+                      subtitle: Text('${formatRupiah(r.price)} • ${r.occupied ? "Terisi" : "Kosong"}'),
+                      trailing: PopupMenuButton<String>(
+                        onSelected: (v) {
+                          if (v == 'toggle') toggleOccupied(r);
+                          if (v == 'delete') deleteRoom(r);
+                        },
+                        itemBuilder: (ctx) => [
+                          PopupMenuItem(value: 'toggle', child: Text(r.occupied ? 'Tandai Kosong' : 'Tandai Terisi')),
+                          const PopupMenuItem(value: 'delete', child: Text('Hapus')),
+                        ],
+                      ),
+                    ),
+                  );
+                },
+              ),
+      ),
+      floatingActionButton: FloatingActionButton(onPressed: addRoomDialog, child: const Icon(Icons.add)),
+    );
+  }
+}

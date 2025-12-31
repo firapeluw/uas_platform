@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "471485357288",
+    "project_id": "app-kosowner",
+    "storage_bucket": "app-kosowner.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:471485357288:android:05f17f6eeafe875b3c3d5d",
+        "android_client_info": {
+          "package_name": "com.company.appkosowner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAF_qxuw48zD4LxLXkCwvn8boJdUJwppPQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:471485357288:android:e41387d746efbd263c3d5d",
+        "android_client_info": {
+          "package_name": "com.example.uas_platform"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAF_qxuw48zD4LxLXkCwvn8boJdUJwppPQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
